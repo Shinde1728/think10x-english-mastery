@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THINK10X — AI English Speaking Mastery</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-theme="dark">
+
+<div class="ambient"><span class="g1"></span><span class="g2"></span></div>
+
+<!-- ================= ONBOARDING ================= -->
+<div id="onboarding">
+  <div class="card onboard-card">
+    <div class="onboard-progress">
+      <span class="done" data-step-dot="1"></span>
+      <span data-step-dot="2"></span>
+      <span data-step-dot="3"></span>
+    </div>
+
+    <!-- Step 1: Welcome + API Key -->
+    <div class="onboard-step active" data-step="1">
+      <div class="brand" style="padding:0;">
+        <div class="mark">10X</div>
+        <div class="name">THINK10X<small>ENGLISH MASTERY</small></div>
+      </div>
+      <h1 style="font-size:24px;margin-top:6px;">Become the King of Communication 👑</h1>
+      <p class="hint-text">Your personal AI English coach — speaking, pronunciation, grammar &amp; vocabulary, available 24/7. Connect your OpenAI API key to begin. It's stored only on this device, never sent anywhere else.</p>
+      <div>
+        <label for="apiKeyInput">OpenAI API Key</label>
+        <input type="password" id="apiKeyInput" placeholder="sk-...">
+        <p class="error-text" id="apiKeyError"></p>
+      </div>
+      <div>
+        <label for="modelSelect">Model</label>
+        <select id="modelSelect">
+          <option value="gpt-4o-mini">gpt-4o-mini (recommended — fast & affordable)</option>
+          <option value="gpt-4o">gpt-4o (higher quality)</option>
+          <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+        </select>
+      </div>
+      <button class="btn btn-primary btn-lg" id="btnVerifyKey">
+        <span id="verifyBtnText">Connect &amp; Continue</span>
+      </button>
+      <p class="hint-text">Don't have a key? Get one at platform.openai.com/api-keys</p>
+    </div>
+
+    <!-- Step 2: Profile -->
+    <div class="onboard-step" data-step="2">
+      <h1 style="font-size:22px;">Who are we coaching today?</h1>
+      <p class="hint-text">This helps the AI personalize your learning path.</p>
+      <div class="profile-grid" id="profileGrid">
+        <div class="profile-opt" data-profile="Student">🎓 Student</div>
+        <div class="profile-opt" data-profile="Job Seeker">💼 Job Seeker</div>
+        <div class="profile-opt" data-profile="Professional">👔 Professional</div>
+        <div class="profile-opt" data-profile="Business Owner">🏢 Business Owner</div>
+        <div class="profile-opt" data-profile="Teacher">📚 Teacher</div>
+        <div class="profile-opt" data-profile="Freelancer">🧑‍💻 Freelancer</div>
+        <div class="profile-opt" data-profile="Content Creator">🎥 Content Creator</div>
+        <div class="profile-opt" data-profile="Corporate Employee">🏬 Corporate Employee</div>
+      </div>
+      <button class="btn btn-primary btn-lg" id="btnStep2Next">Continue</button>
+    </div>
+
+    <!-- Step 3: Interface language + start -->
+    <div class="onboard-step" data-step="3">
+      <h1 style="font-size:22px;">Choose your interface language</h1>
+      <p class="hint-text">Menus and encouragement messages will appear in this language. Your English lessons always stay in English.</p>
+      <div class="profile-grid" id="langGrid">
+        <div class="profile-opt" data-lang="english">English</div>
+        <div class="profile-opt" data-lang="hinglish">Hinglish</div>
+        <div class="profile-opt" data-lang="hindi">हिंदी</div>
+        <div class="profile-opt" data-lang="marathi">मराठी</div>
+      </div>
+      <button class="btn btn-primary btn-lg" id="btnFinishOnboarding">Enter THINK10X 🚀</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= MAIN APP ================= -->
+<div id="app">
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="mark">10X</div>
+      <div class="name">THINK10X<small>ENGLISH MASTERY</small></div>
+    </div>
+
+    <nav class="nav">
+      <div class="nav-item active" data-view="dashboard"><span class="icon">🏠</span> Dashboard</div>
+      <div class="nav-item" data-view="speaking"><span class="icon">💬</span> Speaking Partner</div>
+      <div class="nav-item" data-view="roleplay"><span class="icon">🎭</span> Roleplay Studio</div>
+      <div class="nav-item" data-view="studio"><span class="icon">🎬</span> Speaking Studio</div>
+      <div class="nav-item" data-view="pronunciation"><span class="icon">🎙️</span> Pronunciation Coach</div>
+      <div class="nav-item" data-view="grammar"><span class="icon">✍️</span> Grammar Fixer</div>
+      <div class="nav-item" data-view="email"><span class="icon">✉️</span> Email Writing</div>
+      <div class="nav-item" data-view="vocabulary"><span class="icon">📘</span> Vocabulary Builder</div>
+      <div class="nav-item" data-view="badges"><span class="icon">🏆</span> Progress &amp; Badges</div>
+      <div class="nav-item" data-view="settings"><span class="icon">⚙️</span> Settings</div>
+    </nav>
+
+    <div class="nav-footer">
+      <div class="card" style="padding:12px;">
+        <div style="font-size:11px;color:var(--text-lo);font-weight:700;letter-spacing:.06em;">CURRENT RANK</div>
+        <div id="sidebarRank" style="font-family:'Sora';font-weight:700;color:var(--gold-soft);font-size:13.5px;margin-top:3px;">—</div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <!-- ============ DASHBOARD ============ -->
+    <section class="view active" id="view-dashboard">
+      <div class="topbar">
+        <div>
+          <h1 id="greetingText">Welcome back 👋</h1>
+          <div class="sub" id="greetingSub">Ready for today's practice?</div>
+        </div>
+        <div class="topbar-right">
+          <div class="streak-chip">🔥 <span id="streakCount">0</span>-day streak</div>
+          <div class="theme-toggle" id="themeToggle">🌙</div>
+        </div>
+      </div>
+
+      <div class="grid grid-2" style="margin-bottom:18px;">
+        <div class="card rank-card">
+          <div class="ring-wrap">
+            <svg width="128" height="128" viewBox="0 0 128 128">
+              <defs>
+                <linearGradient id="ringGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#E7B84F"/>
+                  <stop offset="100%" stop-color="#2FD9C4"/>
+                </linearGradient>
+              </defs>
+              <circle class="ring-bg" cx="64" cy="64" r="56" stroke-width="10" fill="none"/>
+              <circle class="ring-fg" id="ringFg" cx="64" cy="64" r="56" stroke-width="10" fill="none" stroke-dasharray="352" stroke-dashoffset="352"/>
+            </svg>
+            <div class="ring-center">
+              <div class="crown" id="ringCrown">🌱</div>
+              <div class="xp" id="ringXp">0 XP</div>
+              <div class="xp-label">Total</div>
+            </div>
+          </div>
+          <div class="rank-info">
+            <div class="rank-name" id="rankName">Beginner Spark</div>
+            <div class="rank-next" id="rankNext">150 XP to next rank</div>
+            <span class="rank-tier-badge" id="rankTierBadge">Tier 1 · Foundation</span>
+          </div>
+        </div>
+
+        <div class="card" style="display:flex;flex-direction:column;justify-content:center;gap:14px;">
+          <div class="section-title" style="margin-bottom:0;">Quick Practice</div>
+          <button class="btn btn-teal btn-lg" data-goto="speaking">💬 Start a Conversation</button>
+          <button class="btn btn-ghost" data-goto="pronunciation">🎙️ Pronunciation Drill</button>
+          <button class="btn btn-ghost" data-goto="vocabulary">📘 Learn 5 New Words</button>
+        </div>
+      </div>
+
+      <div class="grid grid-4" style="margin-bottom:18px;">
+        <div class="card stat-tile"><div class="icon">💬</div><div class="label">Sessions Completed</div><div class="value" id="statSessions">0</div></div>
+        <div class="card stat-tile"><div class="icon">📘</div><div class="label">Words Learned</div><div class="value" id="statVocab">0</div></div>
+        <div class="card stat-tile"><div class="icon">✍️</div><div class="label">Sentences Fixed</div><div class="value" id="statGrammar">0</div></div>
+        <div class="card stat-tile"><div class="icon">🎙️</div><div class="label">Avg Pronunciation</div><div class="value" id="statPron">—</div></div>
+      </div>
+
+      <div class="card">
+        <div class="section-title">Your Learning Journey</div>
+        <p class="hint-text" style="margin-bottom:12px;">You're on <b style="color:var(--gold-soft);" id="journeyTier">Tier 1 · Foundation</b>. Keep practicing daily to unlock Debate Trainer, Interview Practice, Business English and the final <b style="color:var(--gold-soft);">King of Communication</b> tier.</p>
+        <div class="tag-list">
+          <span class="tag good">Tier 1 · Foundation ✓</span>
+          <span class="tag">Tier 2 · Builder</span>
+          <span class="tag">Tier 3 · Fluency</span>
+          <span class="tag">Tier 4 · Confidence</span>
+          <span class="tag">Tier 5 · Professional</span>
+          <span class="tag">Tier 6 · Mastery</span>
+          <span class="tag">👑 King of Communication</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SPEAKING PARTNER ============ -->
+    <section class="view" id="view-speaking">
+      <div class="topbar">
+        <div><h1>AI Speaking Partner</h1><div class="sub">Talk naturally. Type or use the mic — your coach replies like a real tutor.</div></div>
+      </div>
+
+      <div class="difficulty-row" id="difficultyRow">
+        <div class="chip active" data-diff="Beginner">Beginner</div>
+        <div class="chip" data-diff="Elementary">Elementary</div>
+        <div class="chip" data-diff="Intermediate">Intermediate</div>
+        <div class="chip" data-diff="Upper Intermediate">Upper Intermediate</div>
+        <div class="chip" data-diff="Advanced">Advanced</div>
+        <div class="chip" data-diff="Interview">Interview</div>
+        <div class="chip" data-diff="Business">Business</div>
+      </div>
+
+      <div class="card chat-wrap">
+        <div class="chat-messages" id="chatMessages"></div>
+        <div class="chat-input-row">
+          <button class="btn btn-ghost btn-icon mic-btn" id="micBtn" title="Speak">🎤</button>
+          <textarea id="chatInput" placeholder="Type your reply... or tap the mic to speak"></textarea>
+          <button class="btn btn-teal btn-icon" id="sendBtn" title="Send">➤</button>
+        </div>
+        <div class="flex-between" style="margin-top:12px;">
+          <span class="hint-text" id="chatHint">Say hello to begin your conversation.</span>
+          <button class="btn btn-ghost" id="endSessionBtn" style="font-size:12.5px;padding:8px 14px;">End Session &amp; Get Report</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ROLEPLAY STUDIO ============ -->
+    <section class="view" id="view-roleplay">
+      <div class="topbar">
+        <div><h1>Roleplay Studio</h1><div class="sub">Interviews, debates, group discussions, business scenarios &amp; networking — all with a live AI counterpart.</div></div>
+      </div>
+
+      <div class="difficulty-row" id="roleplayModeRow">
+        <div class="chip active" data-mode="interview">🧑‍💼 Interview Practice</div>
+        <div class="chip" data-mode="discussion">🗣️ Group Discussion</div>
+        <div class="chip" data-mode="debate">⚖️ Debate Trainer</div>
+        <div class="chip" data-mode="business">💼 Business English</div>
+        <div class="chip" data-mode="networking">🤝 Networking &amp; Small Talk</div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;" id="roleplaySetupCard">
+        <div id="roleplaySubtypeWrap">
+          <label id="roleplaySubtypeLabel">Choose a track</label>
+          <select id="roleplaySubtypeSelect"></select>
+        </div>
+        <div id="roleplayTopicWrap" class="hidden" style="margin-top:12px;">
+          <label id="roleplayTopicLabel">Topic</label>
+          <input type="text" id="roleplayTopicInput" placeholder="e.g. Should social media be regulated?">
+        </div>
+        <div id="roleplaySideWrap" class="hidden" style="margin-top:12px;">
+          <label>Your Side</label>
+          <div class="difficulty-row" style="margin-bottom:0;">
+            <div class="chip active" data-side="for">I argue FOR</div>
+            <div class="chip" data-side="against">I argue AGAINST</div>
+          </div>
+        </div>
+        <button class="btn btn-primary" id="startRoleplayBtn" style="margin-top:16px;">▶️ Start Roleplay</button>
+      </div>
+
+      <div class="card chat-wrap hidden" id="roleplayChatCard">
+        <div class="chat-messages" id="roleplayMessages"></div>
+        <div class="chat-input-row">
+          <button class="btn btn-ghost btn-icon mic-btn" id="roleplayMicBtn" title="Speak">🎤</button>
+          <textarea id="roleplayInput" placeholder="Type your reply... or tap the mic to speak"></textarea>
+          <button class="btn btn-teal btn-icon" id="roleplaySendBtn" title="Send">➤</button>
+        </div>
+        <div class="flex-between" style="margin-top:12px;">
+          <span class="hint-text">Stay in the roleplay — respond naturally.</span>
+          <button class="btn btn-ghost" id="endRoleplayBtn" style="font-size:12.5px;padding:8px 14px;">End &amp; Get Report</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SPEAKING STUDIO ============ -->
+    <section class="view" id="view-studio">
+      <div class="topbar">
+        <div><h1>Speaking Studio</h1><div class="sub">Public speaking, storytelling, IELTS, fluency, shadowing, movie lines &amp; accent training.</div></div>
+      </div>
+
+      <div class="difficulty-row" id="studioModeRow">
+        <div class="chip active" data-studio="publicSpeaking">🎤 Public Speaking</div>
+        <div class="chip" data-studio="storytelling">📖 Storytelling</div>
+        <div class="chip" data-studio="newsReading">📰 News Reading</div>
+        <div class="chip" data-studio="ielts">🎓 IELTS Speaking</div>
+        <div class="chip" data-studio="fluency">🔥 Fluency Trainer</div>
+        <div class="chip" data-studio="shadowing">🔁 Shadowing</div>
+        <div class="chip" data-studio="movie">🎬 Movie Lines</div>
+        <div class="chip" data-studio="accent">🗣️ Accent Coach</div>
+      </div>
+
+      <div class="card" style="margin-bottom:16px;">
+        <div style="display:flex;gap:14px;flex-wrap:wrap;margin-bottom:14px;">
+          <div style="flex:1;min-width:140px;">
+            <label>Level</label>
+            <select id="studioLevelSelect">
+              <option>Beginner</option><option>Elementary</option><option selected>Intermediate</option><option>Upper Intermediate</option><option>Advanced</option>
+            </select>
+          </div>
+          <div style="flex:1;min-width:140px;" id="studioAccentWrap" class="hidden">
+            <label>Target Accent</label>
+            <select id="accentSelect">
+              <option value="en-US">American</option>
+              <option value="en-GB">British</option>
+              <option value="en-IN">Indian Neutral</option>
+              <option value="en-AU">Australian</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex-between" style="margin-bottom:10px;">
+          <span class="section-title" style="margin:0;" id="studioPromptLabel">Prompt</span>
+          <button class="btn btn-ghost" id="newStudioPromptBtn" style="font-size:12.5px;padding:8px 14px;">🔄 New Prompt</button>
+        </div>
+        <div class="target-sentence" id="studioPromptText">Tap "New Prompt" to begin.</div>
+        <div id="studioTimer" class="hint-text hidden" style="text-align:center;margin-bottom:8px;"></div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="studioListenBtn">🔊 Listen</button>
+          <button class="btn btn-teal" id="studioMicBtn">🎤 Tap to Speak</button>
+        </div>
+      </div>
+
+      <div class="card hidden" id="studioResultCard">
+        <div class="section-title">Result</div>
+        <div id="studioWordResult" style="text-align:center;font-size:17px;margin-bottom:14px;"></div>
+        <div class="score-grid" id="studioScoreGrid" style="margin-bottom:14px;"></div>
+        <div id="studioAIFeedback" class="hint-text"></div>
+      </div>
+    </section>
+
+    <!-- ============ EMAIL WRITING ============ -->
+    <section class="view" id="view-email">
+      <div class="topbar">
+        <div><h1>Email Writing</h1><div class="sub">Draft a professional email and get instant AI improvements.</div></div>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <label for="emailPurpose">Purpose (optional)</label>
+        <input type="text" id="emailPurpose" placeholder="e.g. Requesting leave, following up after an interview...">
+        <label for="emailDraft" style="margin-top:12px;">Your Draft</label>
+        <textarea id="emailDraft" style="min-height:140px;" placeholder="Dear Sir/Madam, ..."></textarea>
+        <button class="btn btn-primary" id="improveEmailBtn" style="margin-top:12px;">✉️ Improve My Email</button>
+      </div>
+      <div class="card hidden" id="emailResultCard">
+        <div class="section-title">Improved Email</div>
+        <div id="emailImproved" style="white-space:pre-wrap;font-size:14px;background:var(--bg-1);padding:14px;border-radius:12px;margin-bottom:12px;"></div>
+        <div class="section-title">Tone Notes</div>
+        <div id="emailToneNotes" class="hint-text" style="margin-bottom:12px;"></div>
+        <div class="section-title">Grammar Notes</div>
+        <div id="emailGrammarNotes" class="hint-text"></div>
+      </div>
+    </section>
+
+    <!-- ============ PRONUNCIATION COACH ============ -->
+    <section class="view" id="view-pronunciation">
+      <div class="topbar">
+        <div><h1>Pronunciation Coach</h1><div class="sub">Listen, then repeat the sentence aloud.</div></div>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <div class="flex-between" style="margin-bottom:10px;">
+          <span class="section-title" style="margin:0;">Target Sentence</span>
+          <button class="btn btn-ghost" id="newSentenceBtn" style="font-size:12.5px;padding:8px 14px;">🔄 New Sentence</button>
+        </div>
+        <div class="target-sentence" id="targetSentence">Loading...</div>
+        <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;">
+          <button class="btn btn-ghost" id="listenBtn">🔊 Listen to Correct Pronunciation</button>
+          <button class="btn btn-teal" id="pronMicBtn">🎤 Tap to Speak</button>
+        </div>
+      </div>
+      <div class="card hidden" id="pronResultCard">
+        <div class="section-title">Result</div>
+        <div id="pronWordResult" style="text-align:center;font-size:18px;margin-bottom:14px;"></div>
+        <div class="score-grid" style="margin-bottom:14px;">
+          <div class="score-item"><div class="num" id="pronScoreNum">0%</div><div class="lbl">Word Match</div></div>
+        </div>
+        <div id="pronAIFeedback" class="hint-text"></div>
+      </div>
+    </section>
+
+    <!-- ============ GRAMMAR FIXER ============ -->
+    <section class="view" id="view-grammar">
+      <div class="topbar">
+        <div><h1>Grammar Fixer</h1><div class="sub">Type any sentence and get an instant correction with explanation.</div></div>
+      </div>
+      <div class="card" style="margin-bottom:16px;">
+        <label for="grammarInput">Your Sentence</label>
+        <textarea id="grammarInput" placeholder="e.g. I am since 5 years working in this company"></textarea>
+        <button class="btn btn-primary" id="fixGrammarBtn" style="margin-top:12px;">✍️ Fix My Grammar</button>
+      </div>
+      <div class="card hidden" id="grammarResultCard">
+        <div class="section-title">Corrected Sentence</div>
+        <div id="grammarCorrected" style="font-size:16px;font-weight:600;color:var(--teal-soft);margin-bottom:12px;"></div>
+        <div class="section-title">Why</div>
+        <div id="grammarExplanation" class="hint-text" style="margin-bottom:12px;"></div>
+        <div class="section-title">More Examples</div>
+        <ul id="grammarExamples" style="padding-left:18px;font-size:13.5px;color:var(--text-md);line-height:1.8;"></ul>
+      </div>
+    </section>
+
+    <!-- ============ VOCABULARY BUILDER ============ -->
+    <section class="view" id="view-vocabulary">
+      <div class="topbar">
+        <div><h1>Vocabulary Builder</h1><div class="sub">Tap a card to flip. Bookmark words to revise later.</div></div>
+      </div>
+      <div class="difficulty-row" id="vocabCategoryRow">
+        <div class="chip active" data-cat="Daily Words">Daily Words</div>
+        <div class="chip" data-cat="Business">Business</div>
+        <div class="chip" data-cat="Travel">Travel</div>
+        <div class="chip" data-cat="Academic">Academic</div>
+        <div class="chip" data-cat="Technology">Technology</div>
+        <div class="chip" data-cat="Idioms">Idioms</div>
+        <div class="chip" data-cat="Phrasal Verbs">Phrasal Verbs</div>
+      </div>
+      <button class="btn btn-primary" id="getVocabBtn" style="margin-bottom:16px;">📘 Get 5 New Words</button>
+      <div class="grid grid-3" id="vocabGrid"></div>
+
+      <div class="card" style="margin-top:22px;" id="bookmarksCard">
+        <div class="section-title">🔖 Bookmarked Words</div>
+        <div id="bookmarksList" class="tag-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ PROGRESS & BADGES ============ -->
+    <section class="view" id="view-badges">
+      <div class="topbar"><div><h1>Progress &amp; Badges</h1><div class="sub">Every milestone on your way to King of Communication.</div></div></div>
+      <div class="card" style="margin-bottom:18px;">
+        <div class="badge-grid" id="badgeGrid"></div>
+      </div>
+      <div class="card">
+        <div class="section-title">Recent Sessions</div>
+        <div id="sessionHistory" class="hint-text">No sessions yet — start a conversation!</div>
+      </div>
+    </section>
+
+    <!-- ============ SETTINGS ============ -->
+    <section class="view" id="view-settings">
+      <div class="topbar"><div><h1>Settings</h1><div class="sub">Manage your API key, voice and preferences.</div></div></div>
+      <div class="grid grid-2">
+        <div class="card">
+          <div class="section-title">AI Connection</div>
+          <label for="settingsApiKey">OpenAI API Key</label>
+          <input type="password" id="settingsApiKey" placeholder="sk-...">
+          <label for="settingsModel" style="margin-top:12px;">Model</label>
+          <select id="settingsModel">
+            <option value="gpt-4o-mini">gpt-4o-mini</option>
+            <option value="gpt-4o">gpt-4o</option>
+            <option value="gpt-4.1-mini">gpt-4.1-mini</option>
+          </select>
+          <button class="btn btn-teal" id="saveSettingsBtn" style="margin-top:14px;">Save Changes</button>
+          <p class="error-text" id="settingsError"></p>
+        </div>
+        <div class="card">
+          <div class="section-title">Voice</div>
+          <label for="voiceSelect">Text-to-Speech Voice</label>
+          <select id="voiceSelect"></select>
+          <label for="rateRange" style="margin-top:12px;">Speech Speed: <span id="rateVal">1.0x</span></label>
+          <input type="range" id="rateRange" min="0.6" max="1.4" step="0.1" value="1">
+          <button class="btn btn-ghost" id="testVoiceBtn" style="margin-top:12px;">🔊 Test Voice</button>
+        </div>
+      </div>
+      <div class="card" style="margin-top:18px;">
+        <div class="section-title">Danger Zone</div>
+        <p class="hint-text" style="margin-bottom:12px;">This clears all local progress, XP, badges and history from this browser. This cannot be undone.</p>
+        <button class="btn btn-danger" id="resetProgressBtn">Reset All Progress</button>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<div id="toast-container"></div>
+
+<script src="storage.js"></script>
+<script src="api.js"></script>
+<script src="speech.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
